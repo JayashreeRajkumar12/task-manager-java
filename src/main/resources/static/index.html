@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Task Manager</h1><button id="theme">Dark mode</button></header>
+<main>
+  <form id="form" novalidate>
+    <h2 id="formTitle">New task</h2>
+    <label>Title <input id="title" maxlength="100"></label>
+    <label>Description <textarea id="description" maxlength="500" rows="3"></textarea></label>
+    <label>Due date <input type="date" id="due_date"></label>
+    <label>Priority <select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+    <button id="save" class="primary">Add task</button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+  <section>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="status" aria-label="Status"><option value="">All</option><option>Pending</option><option>Completed</option></select>
+      <select id="sort" aria-label="Sort"><option value="">Newest</option><option value="due">Due date</option><option value="priority">Priority</option></select>
+    </div>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
